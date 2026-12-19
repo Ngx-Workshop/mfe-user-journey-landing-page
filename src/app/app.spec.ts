@@ -7,7 +7,10 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideZonelessChangeDetection(), provideRouter([])],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([])
+      ],
     }).compileComponents();
   });
 
@@ -30,9 +33,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
-    const content = host.querySelector<HTMLElement>('.landing-content.ngx-design-system');
-    expect(content).not.toBeNull();
-    if (!content) throw new Error('The adopted landing content is missing');
+    const content = host.querySelector('.landing-content.ngx-design-system')!;
     expect(host.classList.contains('ngx-learner-theme')).toBe(true);
     expect(content.querySelectorAll('h1')).toHaveLength(1);
     expect(content.querySelector('header')?.getAttribute('aria-label')).toBe('Get started');

@@ -44,12 +44,11 @@ Angular 21 standalone micro front-end (remote) that renders the NGX Workshop lan
 - Hero headings, native navigation tiles, SVG brand artwork and responsive layout
   remain intact. `NgxPanel` would introduce a competing heading/card structure;
   `NgxButton` is not an equivalent for these full-tile native links.
-- Earlier divergent-branch standalone diagnosis failed with `NG0201` for `ActivatedRoute`.
+- Guarded standalone runtime diagnosis failed with `NG0201` for `ActivatedRoute`.
   Source comparison confirms the unchanged standalone configuration omits router
   providers; the component normally receives them from its host. Product providers
-  and destinations were not changed for the fixture. Focused tests supply their
-  own router; direct standalone bootstrap and real mounted federation remain
-  unverified.
+  and destinations were not changed for the fixture. Standalone/synthetic-ancestry
+  validation and real mounted federation remain unverified.
 
 - Default styles are minimal; extend `src/styles.scss` or adjust `app.scss` for host branding.
 - Assets should be placed under `public/` to be copied through the Angular build pipeline.
