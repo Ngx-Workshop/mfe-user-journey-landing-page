@@ -28,4 +28,21 @@ describe('App', () => {
       'Ngx-Workshop'
     );
   });
+
+  it('keeps native headings, artwork and route links inside the adopted scope', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const content = host.querySelector('.landing-content.ngx-design-system')!;
+    expect(host.classList.contains('ngx-learner-theme')).toBe(true);
+    expect(content.querySelectorAll('h1')).toHaveLength(1);
+    expect(content.querySelector('header')?.getAttribute('aria-label')).toBe('Get started');
+    expect(content.querySelectorAll('.home-row-column svg')).toHaveLength(3);
+    expect(Array.from(content.querySelectorAll<HTMLAnchorElement>('.home-row-column'))
+      .map(link => link.getAttribute('href'))).toEqual([
+        '/sidenav/workshops/nestjs/workshop-list',
+        '/assessment-test',
+        '/sidenav/workshops/rxjs/workshop-list',
+      ]);
+  });
 });

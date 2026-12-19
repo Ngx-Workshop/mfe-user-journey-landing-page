@@ -5,7 +5,9 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'ngx-landing-page-mfe',
   imports: [RouterModule, MatButtonModule, MatIconModule],
+  host: { class: 'ngx-learner-theme' },
   template: `
+    <div class="landing-content ngx-design-system">
     <header
       class="header-background"
       aria-label="Get started"
@@ -184,6 +186,7 @@ import { RouterModule } from '@angular/router';
         </a>
       </div>
     </main>
+    </div>
   `,
   styleUrl: './app.scss',
 })
