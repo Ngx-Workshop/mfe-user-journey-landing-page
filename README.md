@@ -11,7 +11,7 @@ Angular 21 standalone micro front-end (remote) that renders the NGX Workshop lan
 - Prereqs: Node 18+ and npm.
 - Install: `npm install`
 - Dev server: `npm start` (serves at http://localhost:4201 with live reload)
-- Unit tests: `npm test`
+- Vitest: `npm test` for a single run, `npm run test:watch` for watch mode, or `npm run test:ui` for the browser UI.
 - Production build: `npm run build` (outputs to `dist/mfe-user-journey-landing-page`)
 - Bundle dev loop (watch + static serve): `npm run dev:bundle` (wraps `npm run watch` and serves via `http-server` on port 4201)
 

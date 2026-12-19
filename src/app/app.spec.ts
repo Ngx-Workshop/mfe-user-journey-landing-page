@@ -34,9 +34,9 @@ describe('App', () => {
     expect(content).not.toBeNull();
     if (!content) throw new Error('The adopted landing content is missing');
     expect(host.classList.contains('ngx-learner-theme')).toBe(true);
-    expect(content.querySelectorAll('h1').length).toBe(1);
+    expect(content.querySelectorAll('h1')).toHaveLength(1);
     expect(content.querySelector('header')?.getAttribute('aria-label')).toBe('Get started');
-    expect(content.querySelectorAll('.home-row-column svg').length).toBe(3);
+    expect(content.querySelectorAll('.home-row-column svg')).toHaveLength(3);
     expect(Array.from(content.querySelectorAll<HTMLAnchorElement>('.home-row-column'))
       .map(link => link.getAttribute('href'))).toEqual([
         '/sidenav/workshops/nestjs/workshop-list',
