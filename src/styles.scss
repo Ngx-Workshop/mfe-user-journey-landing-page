@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@tmdjr/ngx-workshop-design-system/theme' as ngx;
+
+// Standalone bootstrap only. Federated consumers inherit their host's theme.
+@include ngx.theme();
+body {
+  margin: 0;
+  font-family: var(--ngx-font-body);
+  color: var(--ngx-color-text);
+  background: var(--ngx-color-canvas);
+}

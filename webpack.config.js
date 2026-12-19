@@ -52,6 +52,11 @@ module.exports = withModuleFederationPlugin({
     },
 
     // RxJS + tslib
+    '@tmdjr/ngx-workshop-design-system': {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: '21.0.11',
+    },
     rxjs: {
       singleton: true,
       strictVersion: true,
