@@ -32,11 +32,9 @@ module.exports = withModuleFederationPlugin({
       strictVersion: true,
       requiredVersion: '21.1.0',
     },
-
     '@angular/common/http': {
       singleton: true,
       strictVersion: true,
-      requiredVersion: '21.1.0',
     },
 
     // Share secondary entry points so remotes use the shell's Material tokens.
@@ -49,17 +47,17 @@ module.exports = withModuleFederationPlugin({
       },
       '@angular/material': {
         singleton: true,
+        requiredVersion: '21.1.0',
         strictVersion: true,
         requiredVersion: '21.1.0',
         includeSecondaries: true,
       },
     }),
-
     // RxJS + tslib
     '@tmdjr/ngx-workshop-design-system': {
       singleton: true,
       strictVersion: true,
-      requiredVersion: '21.0.11',
+      requiredVersion: '21.0.13',
     },
     rxjs: {
       singleton: true,
