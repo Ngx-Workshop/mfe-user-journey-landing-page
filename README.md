@@ -8,7 +8,7 @@ Angular 21 standalone micro front-end (remote) that renders the NGX Workshop lan
 
 ### Quick Start
 
-- Prereqs: Node 18+ and npm.
+- Prereqs: Node 22.12+ and npm.
 - Install: `npm install`
 - Dev server: `npm start` (serves at http://localhost:4201 with live reload)
 - Vitest: `npm test` for a single run, `npm run test:watch` for watch mode, or `npm run test:ui` for the browser UI.
@@ -27,7 +27,7 @@ Angular 21 standalone micro front-end (remote) that renders the NGX Workshop lan
 - **Standalone Angular app**: Uses `bootstrapApplication` to mount the `App` component without NgModules, enabling tree-shakable configuration and zoneless change detection.
 - **Module Federation remote**: `withModuleFederationPlugin` exposes `./Component` mapped to the root component for hosts to consume; remote name `ngx-landing-page-mfe`, manifest emitted as `remoteEntry.js` ([webpack.config.js](webpack.config.js)). Shared singletons include Angular core/router/forms, Material/CDK, `rxjs`, and `tslib` to keep host/remote versions aligned.
 - **Runtime config**: Providers add browser error listeners, zoneless change detection, and async animations setup ([src/app/app.config.ts](src/app/app.config.ts)).
-- **UI composition**: `App` renders the landing hero and three native CTA links (NestJS, Angular, RxJS), preserving SVG artwork and `RouterLink` destinations ([src/app/app.ts](src/app/app.ts)). Scoped styling uses released NGX semantic color/typography tokens and existing responsive layout rules in [src/app/app.scss](src/app/app.scss).
+- The guest page includes an introduction, a three-step workshop walkthrough, an interactive Angular counter sample and account actions. The shell provides the active theme through the shared theme picker.
 - **Build & serve**: CLI build targets use `ngx-build-plus:browser` with custom webpack config and production hashing; dev server bound to port 4201 and configured as a Module Federation remote ([angular.json](angular.json)).
 
 ### How to Consume as a Remote
@@ -36,19 +36,10 @@ Angular 21 standalone micro front-end (remote) that renders the NGX Workshop lan
 2. Point your host shell’s Module Federation config at `http://localhost:4201/remoteEntry.js` with remote key `ngx-landing-page-mfe` and import exposed module `./Component`.
 3. Render the exposed component in the host’s route/component as needed.
 
-### Notes
+### Themes and assets
 
-- The released design system `21.0.11` supplies scoped surface/text pairs and
-  typography; standalone bootstrap includes its document theme, while federated
-  rendering inherits the host's theme family.
-- Hero headings, native navigation tiles, SVG brand artwork and responsive layout
-  remain intact. `NgxPanel` would introduce a competing heading/card structure;
-  `NgxButton` is not an equivalent for these full-tile native links.
-- Guarded standalone runtime diagnosis failed with `NG0201` for `ActivatedRoute`.
-  Source comparison confirms the unchanged standalone configuration omits router
-  providers; the component normally receives them from its host. Product providers
-  and destinations were not changed for the fixture. Standalone/synthetic-ancestry
-  validation and real mounted federation remain unverified.
+The standalone app accepts `?theme=academy-light`, `?theme=academy-dark`, `?theme=rewind-light` or `?theme=rewind-dark`. This selects and saves the preview theme on the standalone origin. When mounted, the remote follows the shell's theme instead.
 
-- Default styles are minimal; extend `src/styles.scss` or adjust `app.scss` for host branding.
-- Assets should be placed under `public/` to be copied through the Angular build pipeline.
+The Launch mark and the illustration layers in `public/` come from the Figma **User Journey - Landing Page** frames. Keep their paths relative to the remote entry. The layer bounds and rotations are defined in [illustrations.ts](src/app/illustrations.ts).
+
+The build uses the same Angular Webpack builder and Webpack versions as the workshop shell so the production build can extract third-party license notices from federated modules.

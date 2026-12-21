@@ -1,0 +1,75 @@
+<div class="landing-content ngx-design-system" [style.--launch]="launchMask">
+  <header #top id="top" tabindex="-1">
+    <nav class="wrap" aria-label="Workshop introduction">
+      <a class="brand" href="/" aria-label="Ngx Workshop home">Ngx Workshop</a>
+      <a class="jump" [href]="page + '#how-it-works'" (click)="jump($event, how)">How it works</a>
+      <a class="jump" [href]="page + '#sample-workshop'" (click)="jump($event, sample)"
+        >Sample workshop</a
+      >
+      <a [href]="login">Log in</a>
+      <a mat-flat-button class="action" [href]="signUp">Create account</a>
+    </nav>
+  </header>
+
+  <section class="wrap hero" aria-labelledby="headline">
+    <div class="intro">
+      <p class="label sticker">Hands-on code workshops</p>
+      <h1 id="headline">Learn to code<br />by building.</h1>
+      <p class="summary">
+        Follow a short lesson, write real code, and check what you’ve learned in one guided
+        workshop.
+      </p>
+      <div class="actions">
+        <a mat-flat-button class="action" [href]="signUp">Create account</a>
+        <a mat-stroked-button class="action outline" [href]="login">Log in</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      @for (layer of artwork(); track layer.file) {
+        <span [style.inset]="layer.inset" [style.rotate]="layer.rotate">
+          <img [src]="layer.src" alt="" />
+        </span>
+      }
+    </div>
+  </section>
+
+  <section #how id="how-it-works" class="how" aria-label="How it works" tabindex="-1">
+    <div class="wrap columns">
+      @for (step of steps; track step.type) {
+        <article>
+          <p class="label">0{{ $index + 1 }} &nbsp; / &nbsp; {{ step.type }}</p>
+          <h2>{{ step.title }}</h2>
+          <p>{{ step.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section
+    #sample
+    id="sample-workshop"
+    class="sample wrap"
+    tabindex="-1"
+    aria-labelledby="sample-title"
+  >
+    <p class="label">Sample workshop</p>
+    <div class="topic">
+      <h2 id="sample-title">Build an Angular counter</h2>
+      <span class="label">Angular</span>
+    </div>
+    <ngx-counter-sample />
+  </section>
+
+  <section class="cta" aria-labelledby="start">
+    <h2 id="start">Ready to start your first workshop?</h2>
+    <div class="actions">
+      <a mat-flat-button class="action" [href]="signUp">Create account</a>
+      <a [href]="login">Log in</a>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <a class="brand" href="/" aria-label="Ngx Workshop home">Ngx Workshop</a>
+    <a [href]="page + '#top'" (click)="jump($event, top)">Back to top ↑</a>
+  </footer>
+</div>

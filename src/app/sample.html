@@ -1,0 +1,49 @@
+<div class="columns">
+  <article>
+    <h3 class="label">01 &nbsp; Lesson</h3>
+    <div class="body">
+      <h4>What is a signal?</h4>
+      <p>
+        A signal holds a value. When that value changes, Angular can update the part of the page
+        that reads it.
+      </p>
+    </div>
+  </article>
+  <article>
+    <h3 class="label">02 &nbsp; Coding lab</h3>
+    <div class="body">
+      <p class="task">Increase the count by one.</p>
+      <code>const count = signal(0);<br /><span>count.update(n => n + 1);</span></code>
+    </div>
+  </article>
+  <article>
+    <h3 class="label">03 &nbsp; Knowledge check</h3>
+    <div class="body">
+      <h4 id="question">What does count() return after one update?</h4>
+      <div class="options" role="group" aria-labelledby="question">
+        @for (value of [0, 1, 2]; track value) {
+          <button
+            type="button"
+            [attr.aria-pressed]="answer() === value"
+            [class.correct]="value === 1"
+            (click)="answer.set(value)"
+          >
+            {{ value }}
+            @if (answer() === value) {
+              <span aria-hidden="true">{{ value === 1 ? '✓' : '×' }}</span>
+            }
+          </button>
+        }
+      </div>
+      <p class="feedback" role="status">
+        @if (answer() !== null) {
+          {{
+            answer() === 1
+              ? 'Correct! The count increased from 0 to 1.'
+              : 'Try again. Start at 0 and add 1.'
+          }}
+        }
+      </p>
+    </div>
+  </article>
+</div>

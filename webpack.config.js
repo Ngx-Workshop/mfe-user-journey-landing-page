@@ -33,6 +33,7 @@ module.exports = withModuleFederationPlugin({
       requiredVersion: '21.1.0',
     },
     '@angular/common/http': {
+      requiredVersion: '21.1.0',
       singleton: true,
       strictVersion: true,
     },
@@ -47,13 +48,16 @@ module.exports = withModuleFederationPlugin({
       },
       '@angular/material': {
         singleton: true,
-        requiredVersion: '21.1.0',
         strictVersion: true,
         requiredVersion: '21.1.0',
         includeSecondaries: true,
       },
     }),
-    // RxJS + tslib
+    '@tmdjr/ngx-theme-picker': {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: '21.0.6',
+    },
     '@tmdjr/ngx-workshop-design-system': {
       singleton: true,
       strictVersion: true,
